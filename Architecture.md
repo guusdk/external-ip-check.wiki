@@ -1,0 +1,1 @@
+The project follows the Service Provider pattern. The ["Creating Extensible Applications" tutorial](https://docs.oracle.com/javase/tutorial/ext/basics/spi.html) from Oracle's "The Java Tutorials" provides a thorough illustration of the pattern.
