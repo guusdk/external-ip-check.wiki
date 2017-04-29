@@ -8,6 +8,7 @@ The external-ip-check project provides a Java library (and executable) that will
 
 # Development
 
+* [[Building the Project]] - Defines how you can turn the source code into a distributable artifact.
 * [[Architecture]] - Outlines the code structure.
 * [[Adding Custom Resolvers]] - Guide on how to add your own service providers.
 * [[Contributing Changes]] - Want to add to this project? Read this!
