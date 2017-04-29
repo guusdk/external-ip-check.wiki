@@ -19,13 +19,13 @@ The easiest to use is the `resolve()` method. The following example is a complet
             InetAddress result = service.resolve();
     
             // Done!
-            System.out.println( "My external IP address is: " + result.getHostAddress() );
+            System.out.println( "My external IP address: " + result.getHostAddress() );
         }
     }
 
 Executing this application would result in this being written to your console (obviously, the IP address would differ)
 
-    My external IP address is: 203.0.113.5
+    My external IP address: 203.0.113.5
 
 # Non-blocking API
 To resolve your external IP address, the library performs requests to public web services. Such a request can take quite some time to complete. It is often undesirable for your application to be blocked during for an extend period of time. To help you overcome this issue, the library provids an asynchronous, non-blocking API, in the form of the `nl.goodbytes.network.utility.eip.NonBlockingResolverService` class. 
@@ -34,22 +34,21 @@ The `NonBlockingResolverService` closely resembles its blocking equivalent: it a
 
     import nl.goodbytes.network.utility.eip.NonBlockingResolverService;
     import java.net.InetAddress;
-    import java.util.concurrent.ExecutionException;
     import java.util.concurrent.Future;
-    
+
     public class Example
     {
-        public static void main( String[] args ) throws ExecutionException, InterruptedException
+        public static void main( String[] args ) throws Exception
         {
             // Obtain the singleton service instance.
             NonBlockingResolverService service = NonBlockingResolverService.getInstance();
-    
+
             // Use the service to resolve your IP address.
             Future<InetAddress> futureResult = service.resolve();
-    
+
             // Wait for the result te become available.
             InetAddress result = futureResult.get();
-    
+
             // Done!
             System.out.println( "My external IP address is: " + result.getHostAddress() );
         }
